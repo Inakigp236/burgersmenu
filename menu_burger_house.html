@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burger House Corp — Menú</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Bebas+Neue&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0E0B07;--paper:#FAF6EF;--gold:#B8820A;--gold-pale:#E8C96A;
+  --warm:#D4C4A0;--muted:#7A6A50;--rule:rgba(184,130,10,0.22);
+}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Barlow',sans-serif;font-weight:300;font-size:14.5px;line-height:1.55;}
+
+/* MASTHEAD */
+.masthead{background:var(--ink);padding:70px 48px 56px;position:relative;overflow:hidden;}
+.masthead-glow{position:absolute;top:-40%;right:-10%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(184,130,10,0.12) 0%,transparent 70%);pointer-events:none;}
+.masthead-inner{position:relative;max-width:860px;margin:0 auto;}
+.est{font-family:'Barlow',sans-serif;font-weight:400;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.est::before,.est::after{content:'';flex:0 0 40px;height:1px;background:var(--gold);opacity:.5}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(70px,12vw,130px);line-height:.9;letter-spacing:2px;color:var(--paper);}
+h1 em{color:var(--gold-pale);font-style:normal;display:block}
+.subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:rgba(250,246,239,0.4);margin:16px 0 36px;}
+.masthead-tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1px solid rgba(184,130,10,0.4);color:rgba(250,246,239,0.55);font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:5px 13px;}
+
+/* NAV */
+.sitenav{background:#160F07;border-top:1px solid rgba(184,130,10,0.2);padding:18px 48px;display:flex;flex-wrap:wrap;gap:4px 0;justify-content:center;position:sticky;top:0;z-index:100;}
+.sitenav a{color:rgba(250,246,239,0.45);text-decoration:none;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;padding:4px 14px;border-right:1px solid rgba(184,130,10,0.15);transition:color .2s;}
+.sitenav a:last-child{border-right:none}
+.sitenav a:hover{color:var(--gold-pale)}
+
+/* LAYOUT */
+.page{max-width:920px;margin:0 auto;padding:0 40px 80px}
+
+/* CHAPTER */
+.chapter{margin:72px 0 36px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;}
+.chapter-line{height:1px;background:var(--rule)}
+.chapter-inner{text-align:center}
+.chapter-label{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:5px;}
+.chapter-title{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:2px;color:var(--ink);}
+
+/* SUBHEAD */
+.subhead{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:400;padding-bottom:9px;border-bottom:1px solid var(--rule);margin:28px 0 14px;}
+
+/* ITEM */
+.item{display:flex;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(184,130,10,0.08);gap:8px;}
+.item:last-child{border:none}
+.item-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;color:var(--ink);flex:1;text-transform:capitalize;}
+.dots{flex:1;min-width:16px;max-width:120px;border-bottom:1px dotted rgba(184,130,10,0.25);margin-bottom:4px;}
+.price{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:1px;color:var(--gold);white-space:nowrap;}
+
+/* GRID */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.chip{display:flex;gap:6px;align-items:center;background:rgba(184,130,10,0.07);border:1px solid rgba(184,130,10,0.14);padding:5px 11px;font-size:12px;}
+.chip .chip-price{color:var(--gold);font-weight:500}
+
+/* PROMOS */
+#promos{background:var(--ink);margin:72px -40px 0;padding:64px 64px 72px;position:relative;overflow:hidden;}
+#promos::before{content:'PROMOS';font-family:'Bebas Neue',sans-serif;font-size:220px;letter-spacing:-4px;color:rgba(255,255,255,0.025);position:absolute;bottom:-20px;right:-10px;line-height:1;pointer-events:none;user-select:none;}
+.promos-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:12px;}
+.promos-head h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,7vw,80px);letter-spacing:2px;color:var(--paper);line-height:.95;}
+.promos-head h2 span{color:var(--gold-pale)}
+.promos-head p{font-size:12px;color:rgba(250,246,239,.35);max-width:220px;text-align:right;line-height:1.5;}
+.promos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;border:1px solid rgba(184,130,10,0.2);position:relative;z-index:1;}
+.pcard{padding:28px 26px;border:1px solid rgba(184,130,10,0.15);background:rgba(255,255,255,0.025);position:relative;transition:background .25s;}
+.pcard:hover{background:rgba(255,255,255,0.05)}
+.pcard-day{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.pcard-day::after{content:'';flex:1;height:1px;background:rgba(184,130,10,0.25)}
+.pcard-name{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;color:var(--paper);line-height:1;margin-bottom:10px;}
+.pcard-badge{display:inline-block;font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:1px;color:var(--gold-pale);margin-bottom:12px;line-height:1;}
+.pcard-badge.red{color:#FF7B7B}
+.pcard-badge.slate{color:#8AAFCA}
+.pcard-desc{font-size:12px;color:rgba(250,246,239,.5);line-height:1.6;margin-bottom:12px;}
+.pcard-items{font-size:11px;color:rgba(250,246,239,.3);line-height:1.8;border-top:1px solid rgba(184,130,10,.12);padding-top:10px;}
+
+/* FOOTER */
+.foot{background:#0E0B07;text-align:center;padding:44px 40px 52px;border-top:1px solid rgba(184,130,10,0.15);}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:3px;color:var(--gold);margin-bottom:6px;}
+.foot-note{font-size:10.5px;letter-spacing:1.5px;color:rgba(250,246,239,0.2);text-transform:uppercase;}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-glow"></div>
+  <div class="masthead-inner">
+    <p class="est">Establecimiento · Carta Completa · 2024–2025</p>
+    <h1>Burger<em>House</em></h1>
+    <p class="subtitle">Corp. — Menú oficial de precios</p>
+    <div class="masthead-tags">
+      <span class="tag">Hamburguesas</span><span class="tag">Pizzas</span>
+      <span class="tag">Pastas</span><span class="tag">Barra</span>
+      <span class="tag">Cervezas</span><span class="tag">Promociones diarias</span>
+    </div>
+  </div>
+</header>
+
+<nav class="sitenav">
+  <a href="#hamburguesas">Hamburguesas</a><a href="#pizzas">Pizzas CH</a>
+  <a href="#mitades">Mitades</a><a href="#pizzetas">Pizzetas</a>
+  <a href="#pastas">Pastas</a><a href="#entradas">Entradas</a>
+  <a href="#tapas">Tapas</a><a href="#ensaladas">Ensaladas</a>
+  <a href="#postres">Postres</a><a href="#vinos">Vinos</a>
+  <a href="#barra">Barra</a><a href="#cafes">Cafés</a>
+  <a href="#bebidas">Bebidas</a><a href="#cervezas">Cervezas</a>
+  <a href="#extras">Extras</a><a href="#promos">Promociones</a>
+</nav>
+
+<div class="page">
+
+<section id="hamburguesas">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Alimentos</span><h2 class="chapter-title">Hamburguesas</h2></div><div class="chapter-line"></div></div>
+  <div class="grid2">
+    <div class="item"><span class="item-name">Hamb Portobello</span><span class="dots"></span><span class="price">$148</span></div>
+    <div class="item"><span class="item-name">Hamb Pollo</span><span class="dots"></span><span class="price">$158</span></div>
+    <div class="item"><span class="item-name">Hamb BBQ</span><span class="dots"></span><span class="price">$168</span></div>
+    <div class="item"><span class="item-name">Hamb de la Casa</span><span class="dots"></span><span class="price">$168</span></div>
+    <div class="item"><span class="item-name">Hamb de Pastor</span><span class="dots"></span><span class="price">$178</span></div>
+    <div class="item"><span class="item-name">Hamb Smash</span><span class="dots"></span><span class="price">$198</span></div>
+    <div class="item"><span class="item-name">Hamb Super</span><span class="dots"></span><span class="price">$210</span></div>
+    <div class="item"><span class="item-name">Hamb del Socio</span><span class="dots"></span><span class="price">$218</span></div>
+    <div class="item"><span class="item-name">Hamb Gourmet</span><span class="dots"></span><span class="price">$218</span></div>
+  </div>
+</section>
+
+<section id="pizzas">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Alimentos</span><h2 class="chapter-title">Pizzas Completas</h2></div><div class="chapter-line"></div></div>
+  <div class="grid2">
+    <div class="item"><span class="item-name">CH Hawaiana</span><span class="dots"></span><span class="price">$238</span></div>
+    <div class="item"><span class="item-name">CH Pepperoni</span><span class="dots"></span><span class="price">$238</span></div>
+    <div class="item"><span class="item-name">CH Vegetariana</span><span class="dots"></span><span class="price">$238</span></div>
+    <div class="item"><span class="item-name">CH Peppe Champiñón</span><span class="dots"></span><span class="price">$268</span></div>
+    <div class="item"><span class="item-name">CH Cabra con Champ</span><span class="dots"></span><span class="price">$278</span></div>
+    <div class="item"><span class="item-name">CH Queso Provolone Pomodoro</span><span class="dots"></span><span class="price">$278</span></div>
+    <div class="item"><span class="item-name">CH 4 Quesos</span><span class="dots"></span><span class="price">$288</span></div>
+    <div class="item"><span class="item-name">CH BBQ</span><span class="dots"></span><span class="price">$288</span></div>
+    <div class="item"><span class="item-name">CH Carnes Frías</span><span class="dots"></span><span class="price">$288</span></div>
+    <div class="item"><span class="item-name">CH De Pastor</span><span class="dots"></span><span class="price">$288</span></div>
+    <div class="item"><span class="item-name">CH Jamón Serrano</span><span class="dots"></span><span class="price">$288</span></div>
+    <div class="item"><span class="item-name">CH Roqueforte</span><span class="dots"></span><span class="price">$288</span></div>
+  </div>
+</section>
+
+<section id="mitades">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Alimentos</span><h2 class="chapter-title">Mitades de Pizza</h2></div><div class="chapter-line"></div></div>
+  <div class="grid2">
+    <div class="item"><span class="item-name">½ Hawaiana</span><span class="dots"></span><span class="price">$114</span></div>
+    <div class="item"><span class="item-name">½ Mozzarella</span><span class="dots"></span><span class="price">$114</span></div>
+    <div class="item"><span class="item-name">½ Pepperoni</span><span class="dots"></span><span class="price">$119</span></div>
+    <div class="item"><span class="item-name">½ Vegetariana</span><span class="dots"></span><span class="price">$119</span></div>
+    <div class="item"><span class="item-name">½ Portobello</span><span class="dots"></span><span class="price">$124</span></div>
+    <div class="item"><span class="item-name">½ Peppe Champiñón</span><span class="dots"></span><span class="price">$134</span></div>
+    <div class="item"><span class="item-name">½ Cabra con Champ</span><span class="dots"></span><span class="price">$139</span></div>
+    <div class="item"><span class="item-name">½ Provolone Pomodoro</span><span class="dots"></span><span class="price">$139</span></div>
+    <div class="item"><span class="item-name">½ BBQ</span><span class="dots"></span><span class="price">$144</span></div>
+    <div class="item"><span class="item-name">½ Carnes Frías</span><span class="dots"></span><span class="price">$144</span></div>
+    <div class="item"><span class="item-name">½ De 4 Quesos</span><span class="dots"></span><span class="price">$144</span></div>
+    <div class="item"><span class="item-name">½ De Pastor</span><span class="dots"></span><span class="price">$144</span></div>
+    <div class="item"><span class="item-name">½ Jamón Serrano</span><span class="dots"></span><span class="price">$144</span></div>
+    <div class="item"><span class="item-name">½ Queso Roqueforte</span><span class="dots"></span><span class="price">$144</span></div>
+  </div>
+</section>
+
+<section id="pizzetas">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Alimentos</span><h2 class="chapter-title">Pizzetas</h2></div><div class="chapter-line"></div></div>
+  <div class="grid2">
+    <div class="item"><span class="item-name">Pizzeta Hawaiana</span><span class="dots"></span><span class="price">$118</span></div>
+    <div class="item"><span class="item-name">Pizzeta Pepperoni</span><span class="dots"></span><span class="price">$118</span></div>
+    <div class="item"><span class="item-name">Pizzeta Solo Mozzarella</span><span class="dots"></span><span class="price">$118</span></div>
+    <div class="item"><span class="item-name">Pizzeta Vegetariana</span><span class="dots"></span><span class="price">$128</span></div>
+    <div class="item"><span class="item-name">Pizzeta Cabra con Champ</span><span class="dots"></span><span class="price">$134</span></div>
+    <div class="item"><span class="item-name">Pizzeta Peppe Champiñón</span><span class="dots"></span><span class="price">$134</span></div>
+    <div class="item"><span class="item-name">Pizzeta Pomo Provo</span><span class="dots"></span><span class="price">$134</span></div>
+    <div class="item"><span class="item-name">Pizzeta 4 Quesos</span><span class="dots"></span><span class="price">$138</span></div>
+    <div class="item"><span class="item-name">Pizzeta BBQ</span><span class="dots"></span><span class="price">$138</span></div>
+    <div class="item"><span class="item-name">Pizzeta Carnes Frías</span><span class="dots"></span><span class="price">$138</span></div>
+    <div class="item"><span class="item-name">Pizzeta De Pastor</span><span class="dots"></span><span class="price">$138</span></div>
+    <div class="item"><span class="item-name">Pizzeta Jamón Serrano</span><span class="dots"></span><span class="price">$138</span></div>
+    <div class="item"><span class="item-name">Pizzeta Roqueforte</span><span class="dots"></span><span class="price">$138</span></div>
+  </div>
+</section>
+
+<section id="pastas">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Alimentos</span><h2 class="chapter-title">Pastas</h2></div><div class="chapter-line"></div></div>
+  <div class="grid2">
+    <div class="item"><span class="item-name">Pasta con Pesto y Parmesano</span><span class="dots"></span><span class="price">$148</span></div>
+    <div class="item"><span class="item-name">Pasta Verduras Picantes</span><span class="dots"></span><span class="price">$148</span></div>
+    <div class="item"><span class="item-name">Pasta Quesos</span><span class="dots"></span><span class="price">$158</span></div>
+    <div class="item"><span class="item-name">Lasagna</span><span class="dots"></span><span class="price">$168</span></div>
+  </div>
+</section>
+
+<section id="entradas">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Alimentos</span><h2 class="chapter-title">Entradas</h2></div><div class="chapter-line"></div></div>
+  <div class="grid2">
+    <div class="item"><span class="item-name">Orden de Papas</span><span class="dots"></span><span class="price">$64</span></div>
+    <div class="item"><span class="item-name">Patatas Furiosas</span><span class="dots"></span><span class="price">$98</span></div>
+    <div class="item"><span class="item-name">Croquetas de Jamón Serrano</span><span class="dots"></span><span class="price">$108</span></div>
+  </div>
+</section>
+
+<section id="tapas">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Alimentos</span><h2 class="chapter-title">Tapas</h2></div><div class="chapter-line"></div></div>
+  <div class="grid2">
+    <div class="item"><span class="item-name">Tapa de Queso con Pesto</span><span class="dots"></span><span class="price">$94</span></div>
+    <div class="item"><span class="item-name">Tapa de Jamón Serrano</span><span class="dots"></span><span class="price">$98</span></div>
+  </div>
+</section>
+
+<section id="ensaladas">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Alimentos</span><h2 class="chapter-title">Ensaladas</h2></div><div class="chapter-line"></div></div>
+  <div class="grid2">
+    <div class="item"><span class="item-name">Ens Frutal con Queso</span><span class="dots"></span><span class="price">$138</span></div>
+    <div class="item"><span class="item-name">Ens La Clásica</span><span class="dots"></span><span class="price">$138</span></div>
+    <div class="item"><span class="item-name">Ens La de Casa</span><span class="dots"></span><span class="price">$148</span></div>
+  </div>
+</section>
+
+<section id="postres">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Alimentos</span><h2 class="chapter-title">Postres</h2></div><div class="chapter-line"></div></div>
+  <div class="grid2">
+    <div class="item"><span class="item-name">Bola Extra Helado</span><span class="dots"></span><span class="price">$42</span></div>
+    <div class="item"><span class="item-name">Orden Helado</span><span class="dots"></span><span class="price">$64</span></div>
+    <div class="item"><span class="item-name">Brownie de Chocolate</span><span class="dots"></span><span class="price">$118</span></div>
+    <div class="item"><span class="item-name">Pastel de Chocolate</span><span class="dots"></span><span class="price">$128</span></div>
+  </div>
+</section>
+
+<section id="vinos">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Alimentos</span><h2 class="chapter-title">Vinos</h2></div><div class="chapter-line"></div></div>
+  <div class="item"><span class="item-name">Copa Malbec Cabernet de la Casa</span><span class="dots"></span><span class="price">$98</span></div>
+</section>
+
+<section id="barra">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Bebidas</span><h2 class="chapter-title">Barra</h2></div><div class="chapter-line"></div></div>
+  <p class="subhead">Bebidas Frías &amp; Calientes</p>
+  <div class="grid2">
+    <div class="item"><span class="item-name">Infusión de Jalea de Fresa</span><span class="dots"></span><span class="price">$38</span></div>
+    <div class="item"><span class="item-name">Suero Limón</span><span class="dots"></span><span class="price">$45</span></div>
+    <div class="item"><span class="item-name">Chocolate Caliente</span><span class="dots"></span><span class="price">$48</span></div>
+    <div class="item"><span class="item-name">Chocolate Frío</span><span class="dots"></span><span class="price">$48</span></div>
+    <div class="item"><span class="item-name">Clamato Preparado</span><span class="dots"></span><span class="price">$48</span></div>
+    <div class="item"><span class="item-name">Limonada Mineral</span><span class="dots"></span><span class="price">$55</span></div>
+    <div class="item"><span class="item-name">Naranjada Mineral</span><span class="dots"></span><span class="price">$55</span></div>
+    <div class="item"><span class="item-name">Natural Limonada</span><span class="dots"></span><span class="price">$55</span></div>
+    <div class="item"><span class="item-name">Natural Naranjada</span><span class="dots"></span><span class="price">$55</span></div>
+  </div>
+  <p class="subhead">Mocktails &amp; Cócteles</p>
+  <div class="grid2">
+    <div class="item"><span class="item-name">Mocktail Guanábana</span><span class="dots"></span><span class="price">$84</span></div>
+    <div class="item"><span class="item-name">Mocktail Lychee</span><span class="dots"></span><span class="price">$84</span></div>
+    <div class="item"><span class="item-name">Mocktail Maracuyá</span><span class="dots"></span><span class="price">$84</span></div>
+    <div class="item"><span class="item-name">Clericot Copa</span><span class="dots"></span><span class="price">$94</span></div>
+    <div class="item"><span class="item-name">Sangría Tradicional</span><span class="dots"></span><span class="price">$94</span></div>
+    <div class="item"><span class="item-name">Tinto de Verano Refrescante</span><span class="dots"></span><span class="price">$94</span></div>
+    <div class="item"><span class="item-name">Mocktail Vino Rosado</span><span class="dots"></span><span class="price">$98</span></div>
+    <div class="item"><span class="item-name">Mocktail Vino Tinto</span><span class="dots"></span><span class="price">$98</span></div>
+  </div>
+</section>
+
+<section id="cafes">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Bebidas</span><h2 class="chapter-title">Cafés</h2></div><div class="chapter-line"></div></div>
+  <div class="grid2">
+    <div class="item"><span class="item-name">Cafe Express</span><span class="dots"></span><span class="price">$38</span></div>
+    <div class="item"><span class="item-name">Café Americano</span><span class="dots"></span><span class="price">$45</span></div>
+    <div class="item"><span class="item-name">Descafeinado Americano</span><span class="dots"></span><span class="price">$45</span></div>
+    <div class="item"><span class="item-name">Cafe de la Casa con Refill</span><span class="dots"></span><span class="price">$48</span></div>
+    <div class="item"><span class="item-name">Cafe Capuchino</span><span class="dots"></span><span class="price">$55</span></div>
+    <div class="item"><span class="item-name">Descafeinado Capuchino</span><span class="dots"></span><span class="price">$55</span></div>
+  </div>
+</section>
+
+<section id="bebidas">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Bebidas</span><h2 class="chapter-title">Bebidas Embotelladas</h2></div><div class="chapter-line"></div></div>
+  <div class="grid2">
+    <div class="item"><span class="item-name">Agua Ciel 600 ml</span><span class="dots"></span><span class="price">$35</span></div>
+    <div class="item"><span class="item-name">Ciel Mineral 355 ml</span><span class="dots"></span><span class="price">$45</span></div>
+    <div class="item"><span class="item-name">Coca Cola Regular</span><span class="dots"></span><span class="price">$45</span></div>
+    <div class="item"><span class="item-name">Coca Cola Sin Azúcar</span><span class="dots"></span><span class="price">$45</span></div>
+    <div class="item"><span class="item-name">Sidral Mundet</span><span class="dots"></span><span class="price">$45</span></div>
+    <div class="item"><span class="item-name">Sprite</span><span class="dots"></span><span class="price">$45</span></div>
+  </div>
+</section>
+
+<section id="cervezas">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Cervezas</span><h2 class="chapter-title">Cervezas &amp; Tarros</h2></div><div class="chapter-line"></div></div>
+  <p class="subhead">Cervezas de Botella</p>
+  <div class="grid2">
+    <div class="item"><span class="item-name">Corona</span><span class="dots"></span><span class="price">$55</span></div>
+    <div class="item"><span class="item-name">León</span><span class="dots"></span><span class="price">$55</span></div>
+    <div class="item"><span class="item-name">Pacífico</span><span class="dots"></span><span class="price">$55</span></div>
+    <div class="item"><span class="item-name">Victoria</span><span class="dots"></span><span class="price">$55</span></div>
+    <div class="item"><span class="item-name">Modelo Especial</span><span class="dots"></span><span class="price">$59</span></div>
+    <div class="item"><span class="item-name">Negra Modelo</span><span class="dots"></span><span class="price">$59</span></div>
+    <div class="item"><span class="item-name">Stella Artois</span><span class="dots"></span><span class="price">$65</span></div>
+  </div>
+  <p class="subhead">Tarros</p>
+  <div class="grid2">
+    <div class="item"><span class="item-name">Tarro Cubano</span><span class="dots"></span><span class="price">$14</span></div>
+    <div class="item"><span class="item-name">Tarro Michelado</span><span class="dots"></span><span class="price">$14</span></div>
+    <div class="item"><span class="item-name">Tarro Clamato</span><span class="dots"></span><span class="price">$24</span></div>
+    <div class="item"><span class="item-name">Tarro Manchado</span><span class="dots"></span><span class="price">$38</span></div>
+  </div>
+</section>
+
+<section id="extras">
+  <div class="chapter"><div class="chapter-line"></div><div class="chapter-inner"><span class="chapter-label">Alimentos</span><h2 class="chapter-title">Extras</h2></div><div class="chapter-line"></div></div>
+  <p class="subhead">Para Pizzetas y Mitades (REB)</p>
+  <div class="chips">
+    <div class="chip">Aceituna <span class="chip-price">$14</span></div>
+    <div class="chip">Champiñones <span class="chip-price">$14</span></div>
+    <div class="chip">Higo <span class="chip-price">$14</span></div>
+    <div class="chip">Piña <span class="chip-price">$14</span></div>
+    <div class="chip">Jamón <span class="chip-price">$16</span></div>
+    <div class="chip">Jamón Serrano <span class="chip-price">$16</span></div>
+    <div class="chip">Pepperoni <span class="chip-price">$16</span></div>
+    <div class="chip">Tocino <span class="chip-price">$16</span></div>
+    <div class="chip">Cabra <span class="chip-price">$18</span></div>
+    <div class="chip">Mozzarella <span class="chip-price">$18</span></div>
+    <div class="chip">Parmesano <span class="chip-price">$18</span></div>
+    <div class="chip">Pera <span class="chip-price">$18</span></div>
+    <div class="chip">Provolone <span class="chip-price">$18</span></div>
+    <div class="chip">Uva Verde <span class="chip-price">$18</span></div>
+    <div class="chip">Pastor <span class="chip-price">$22</span></div>
+  </div>
+  <p class="subhead" style="margin-top:28px">Para Pizzas Completas (CH)</p>
+  <div class="chips">
+    <div class="chip">Aceituna <span class="chip-price">$28</span></div>
+    <div class="chip">Arúgula <span class="chip-price">$28</span></div>
+    <div class="chip">Champiñones <span class="chip-price">$28</span></div>
+    <div class="chip">Higo <span class="chip-price">$28</span></div>
+    <div class="chip">Jamón <span class="chip-price">$38</span></div>
+    <div class="chip">Jamón Serrano <span class="chip-price">$38</span></div>
+    <div class="chip">Pepperoni <span class="chip-price">$38</span></div>
+    <div class="chip">Pesto Albahaca <span class="chip-price">$38</span></div>
+    <div class="chip">Cabra <span class="chip-price">$44</span></div>
+    <div class="chip">Mozzarella <span class="chip-price">$44</span></div>
+    <div class="chip">Pieza Portobello <span class="chip-price">$48</span></div>
+    <div class="chip">Chili <span class="chip-price">$58</span></div>
+    <div class="chip">Carne Patrón <span class="chip-price">$98</span></div>
+  </div>
+  <p class="subhead" style="margin-top:28px">Varios</p>
+  <div class="chips">
+    <div class="chip">Popotes <span class="chip-price">$5</span></div>
+    <div class="chip">Tercios Limón <span class="chip-price">$8</span></div>
+    <div class="chip">Aleolí <span class="chip-price">$12</span></div>
+    <div class="chip">Aderezo Mango <span class="chip-price">$14</span></div>
+    <div class="chip">Pollo Empanizado <span class="chip-price">$44</span></div>
+  </div>
+</section>
+
+</div>
+
+<!-- PROMOS -->
+<section id="promos">
+  <div class="promos-head">
+    <h2>Promo<span>ciones</span></h2>
+    <p>Descuentos válidos según el día de la semana. Sujeto a disponibilidad.</p>
+  </div>
+  <div class="promos-grid">
+    <div class="pcard">
+      <p class="pcard-day">Lunes &amp; Martes</p>
+      <p class="pcard-name">Burger Day</p>
+      <p class="pcard-badge">$99</p>
+      <p class="pcard-desc">Hamburguesas seleccionadas a precio especial de $99, en lugar de su precio habitual de $148–$178.</p>
+      <p class="pcard-items">Hamb de la Casa · Hamb BBQ · Hamb Pollo · Hamb Portobello · Hamb de Pastor</p>
+    </div>
+    <div class="pcard">
+      <p class="pcard-day">Miércoles &amp; Jueves</p>
+      <p class="pcard-name">Pizza Day</p>
+      <p class="pcard-badge">$198 / $99</p>
+      <p class="pcard-desc">Pizzas completas CH a $198 (normal $238–$288). Pizzetas y mitades a $99 (normal $114–$138).</p>
+      <p class="pcard-items"><strong style="color:rgba(250,246,239,.55)">Pizzas CH:</strong> todas las variedades<br><strong style="color:rgba(250,246,239,.55)">Pizzetas:</strong> 4 Quesos, BBQ, Carnes Frías, Jamón Serrano, Roqueforte y más<br><strong style="color:rgba(250,246,239,.55)">Mitades:</strong> todas las variedades</p>
+    </div>
+    <div class="pcard">
+      <p class="pcard-day">Domingo</p>
+      <p class="pcard-name">2 × 1</p>
+      <p class="pcard-badge red">50% OFF</p>
+      <p class="pcard-desc">Segunda unidad al 50% de descuento. Paga la primera a precio normal y la segunda a mitad de precio.</p>
+      <p class="pcard-items">Hamburguesas · Pizzas CH · Pizzetas · Mitades de pizza · Selección de barra</p>
+    </div>
+    <div class="pcard">
+      <p class="pcard-day">Viernes &amp; Sábado</p>
+      <p class="pcard-name">Happy Hour Barra</p>
+      <p class="pcard-badge slate">10–15%</p>
+      <p class="pcard-desc">Descuentos del 10% al 15% en bebidas de barra seleccionadas y entradas los fines de semana.</p>
+      <p class="pcard-items">Mocktail Lychee · Mocktail Maracuyá · Clericot Copa · Cervezas · Entradas</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p class="foot-logo">Burger House Corp</p>
+  <p class="foot-note">Precios en pesos mexicanos · IVA incluido · Sujeto a disponibilidad · Carta 2024–2025</p>
+</footer>
+
+</body>
+</html>
